@@ -1,0 +1,17 @@
+/* Samme farger og maal som i appen */
+:root { --bg1: #fff; --bg1h: #f5f5f5; --bg3: #f5f5f5; --fg1: #242424; --fg3: #616161; --strek: #d1d1d1; --valg: #0f6cbd; --valgh: #115ea3; --paa: #fff; --feil: #b10e1c; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg1: #292929; --bg1h: #3d3d3d; --bg3: #1f1f1f; --fg1: #fff; --fg3: #adadad; --strek: #525252; --valg: #2886de; --valgh: #479ef5; --paa: #000; --feil: #f1707b; } }
+* { box-sizing: border-box; margin: 0; } [hidden] { display: none !important; }
+html, body { height: 100%; } body { display: flex; flex-direction: column; background: var(--bg3); color: var(--fg1); font: 14px/20px -apple-system, "SF Pro Text", system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: 2px solid var(--valg); outline-offset: 2px; } .skjult { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+header { position: relative; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px; background: var(--bg1); border-bottom: 1px solid var(--strek); } .ikon img { display: block; } .luft { flex: 1; }
+.velger { min-width: 0; } select { max-width: 100%; height: 32px; padding: 0 8px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-weight: 600; text-overflow: ellipsis; } select:hover { background: var(--bg1h); }
+.knapp { display: inline-block; flex: none; padding: 5px 12px; border: 1px solid var(--strek); border-radius: 6px; background: var(--bg1); color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; } .knapp:hover { background: var(--bg1h); } .viktig { background: var(--valg); border-color: transparent; color: var(--paa); } .viktig:hover { background: var(--valgh); }
+#profil { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #2d4fb4; color: #fff; font: inherit; font-weight: 600; line-height: 32px; cursor: pointer; }
+#meny { position: absolute; z-index: 2; top: 44px; right: 12px; min-width: 220px; padding: 12px; border: 1px solid var(--strek); border-radius: 8px; background: var(--bg1); box-shadow: 0 8px 24px rgb(0 0 0 / .2); } #meny b, #meny small { display: block; overflow-wrap: anywhere; } #meny small { color: var(--fg3); } #meny hr { border: 0; border-top: 1px solid var(--strek); margin: 12px -12px 6px; } #meny button { width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } #meny button:hover { background: var(--bg1h); }
+main { flex: 1; min-height: 0; display: grid; } #visning { min-height: 0; } iframe { display: block; width: 100%; height: 100%; border: 0; }
+section { place-self: center; display: grid; justify-items: center; gap: 12px; padding: 24px; text-align: center; max-width: 440px; } h1 { font-size: 24px; line-height: 32px; } section p { color: var(--fg3); } #logginn .knapp { min-width: 220px; padding: 8px 16px; } #logginn p { margin-bottom: 8px; } #feil { color: var(--feil); }
+main:has(section:not([hidden])) #visning { display: none; }
+@media (max-width: 480px) { .app { padding: 5px 10px; } }
+
+.last { color: var(--fg3); text-underline-offset: 3px; } .last:hover { color: inherit; }

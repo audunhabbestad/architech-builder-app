@@ -1,0 +1,33 @@
+:root { color-scheme: dark; --glass: rgb(30 32 36 / .62); --kant: rgb(255 255 255 / .14); --fg: #fff; --fg2: rgb(255 255 255 / .72); --aks: #4aa3ff; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #9db4c8; color: var(--fg); font: 14px/20px -apple-system, "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; -webkit-user-select: none; user-select: none; overscroll-behavior: none; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; touch-action: none; cursor: grab; }
+canvas.dra { cursor: grabbing; }
+[hidden] { display: none !important; }
+#topp { position: fixed; top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); right: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; pointer-events: none; }
+#topp > * { pointer-events: auto; }
+#navn, #scener:not(:empty), #steder:not(:empty), #verktoey, #sol, #kreditt, #hjelp { background: var(--glass); border: 1px solid var(--kant); -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6); border-radius: 12px; box-shadow: 0 6px 24px rgb(0 0 0 / .22); }
+#navn { font-weight: 600; padding: 8px 14px; }
+#scener:not(:empty) { display: flex; padding: 3px; gap: 2px; }
+button { font: inherit; color: var(--fg); background: none; border: 0; border-radius: 9px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+button:hover { background: rgb(255 255 255 / .12); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--aks); outline-offset: 1px; }
+button[aria-pressed=true] { background: rgb(255 255 255 / .22); }
+#steder { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 2px; padding: 3px; max-width: calc(100vw - 140px); overflow-x: auto; scrollbar-width: none; }
+#steder::-webkit-scrollbar { display: none; }
+#verktoey { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; padding: 3px; gap: 2px; }
+#verktoey button { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; }
+#verktoey svg { width: 20px; height: 20px; }
+#sol { position: fixed; right: 66px; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; gap: 10px; align-items: center; padding: 8px 14px; margin-bottom: 84px; }
+#sol input { width: min(240px, 42vw); accent-color: var(--aks); }
+#sol output { font-variant-numeric: tabular-nums; min-width: 40px; }
+#kreditt { position: fixed; right: 66px; bottom: max(14px, env(safe-area-inset-bottom)); max-width: min(440px, calc(100vw - 90px)); padding: 12px 14px; font-size: 12px; line-height: 17px; color: var(--fg2); }
+#hjelp { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); padding: 8px 14px; color: var(--fg2); pointer-events: none; }
+#lasting { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; background: linear-gradient(#7f9ab3, #c4d0d8); transition: opacity .6s; text-align: center; padding: 24px; }
+#lasting b { font-size: 24px; line-height: 32px; font-weight: 600; }
+#lasting i { width: 180px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .35); overflow: hidden; }
+#lasting s { display: block; height: 100%; width: 0; background: #fff; transition: width .2s; }
+#lasting.ferdig { opacity: 0; pointer-events: none; }
+#lasting.feil i { display: none; }
+@media (max-width: 640px) { #steder { left: 12px; transform: none; max-width: calc(100vw - 76px); } #hjelp { top: 104px; width: max-content; max-width: calc(100vw - 24px); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

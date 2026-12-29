@@ -1,0 +1,46 @@
+/* Fargene er de i ikonet: papir, blekk, blaatt, roedt og groent */
+:root { --papir: #f4ead9; --blekk: #24182a; --blaa: #2d4fb4; --roed: #fa553b; --groenn: #1aa89b; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--papir); color: var(--blekk); font: 400 19px/1.5 -apple-system, "SF Pro Text", system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; } :focus-visible { outline: 3px solid var(--roed); outline-offset: 3px; }
+h1, h2 { font-family: -apple-system, "SF Pro Display", system-ui, sans-serif; font-weight: 700; letter-spacing: -.022em; line-height: 1.04; text-wrap: balance; }
+h1 { font-size: clamp(42px, 5.2vw, 84px); } h2 { font-size: clamp(32px, 4vw, 56px); } p { text-wrap: pretty; }
+
+header { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; max-width: 1352px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 56px); }
+header nav { display: flex; align-items: center; gap: 22px; } header nav a:first-child { font-weight: 600; text-decoration: none; padding: 8px 0; } header nav a:first-child:hover { text-decoration: underline; text-underline-offset: 4px; }
+.merke { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+.knapp { display: inline-block; padding: 16px 30px; border-radius: 999px; background: var(--roed); color: var(--blekk); font-weight: 650; text-decoration: none; transition: transform .15s, background .15s; } .knapp:hover { background: #ff6d55; } .knapp:active { transform: scale(.97); }
+.knapp.liten { padding: 9px 18px; font-size: 16px; }
+header .knapp, .helt .knapp { background: var(--blekk); color: var(--papir); } header .knapp:hover, .helt .knapp:hover { background: #3f2c49; }
+
+/* Sola: appen til sju klokkeslett. Glidebryteren blander bildene og flytter skiven bak vinduet, som i ikonet */
+.helt { position: relative; overflow: hidden; padding: clamp(12px, 2.4vh, 28px) clamp(20px, 4vw, 56px) 0; background: linear-gradient(var(--papir) calc(100% - 12vw), var(--groenn) 0); }
+.rad, .vindu { position: relative; max-width: 1240px; margin: 0 auto; } .rad { z-index: 2; display: flex; align-items: end; justify-content: space-between; gap: 32px clamp(32px, 6vw, 96px); }
+.tittel { max-width: 720px; } .tittel p { font-size: clamp(19px, 1.7vw, 24px); margin: 14px 0 20px; } .tittel .knapp { margin-right: 18px; } .tittel small { font-size: 15px; }
+.klokke { flex: none; width: min(340px, 30vw); display: grid; gap: 2px; } .klokke output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.vindu { margin-top: clamp(28px, 4vh, 48px); padding-bottom: clamp(40px, 5vw, 80px); } .sol { position: relative; aspect-ratio: 2880 / 1800; filter: drop-shadow(0 16px 36px rgb(36 24 42 / .3)); } .sol img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .sol img[data-t="20.6"] { opacity: 1; }
+.skive { --x: .84; --y: .62; position: absolute; left: calc(var(--x) * 100%); top: 0; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--roed); transform: translate(-50%, calc(var(--y) * -62%)); }
+.klokke input { appearance: none; -webkit-appearance: none; width: 100%; height: 48px; margin: 0; background: linear-gradient(90deg, #e58a4f, #6fa8d6 18%, #3f86c4 45%, #d9a03c 82%, #d95f3a 92%, #6b4a86) center / 100% 6px no-repeat; border-radius: 3px; cursor: grab; }
+.klokke input:active { cursor: grabbing; } .klokke input::-webkit-slider-thumb { -webkit-appearance: none; width: 40px; height: 40px; border-radius: 50%; background: var(--roed); border: 4px solid var(--papir); box-shadow: 0 2px 10px rgb(36 24 42 / .4); } .klokke input::-moz-range-thumb { width: 40px; height: 40px; border-radius: 50%; background: var(--roed); border: 4px solid var(--papir); }
+
+.ki { padding: clamp(64px, 9vw, 120px) clamp(20px, 4vw, 56px) 0; background: linear-gradient(var(--blekk) calc(100% - 11vw), var(--blaa) 0); color: var(--papir); } .ki .tekst { max-width: 1240px; margin: 0 auto clamp(32px, 4vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px clamp(24px, 5vw, 80px); align-items: end; } .ki p { max-width: 34em; }
+.ki figure { max-width: 1240px; margin: 0 auto; } .ki figure img { width: 100%; filter: drop-shadow(0 12px 28px rgb(0 0 0 / .35)); }
+
+/* Flatene: bilde og farge kant i kant, som i ikonet */
+.rute { display: grid; grid-template-columns: 62fr 38fr; min-height: min(56vw, 820px); } .rute > img { width: 100%; height: 100%; object-fit: cover; } .rute .tekst { padding: clamp(40px, 5vw, 80px) clamp(20px, 4vw, 56px); align-self: center; } .rute p { margin-top: 20px; max-width: 30em; }
+.tomt { background: var(--groenn); } .flater { background: var(--blaa); color: var(--papir); grid-template-columns: 38fr 62fr; }
+.del { background: var(--roed); align-items: end; } .telefon { justify-self: center; align-self: end; width: min(340px, 70vw); margin-top: clamp(48px, 6vw, 88px); height: min(600px, 118vw); overflow: hidden; border: 10px solid var(--blekk); border-bottom: 0; border-radius: 48px 48px 0 0; background: var(--blekk); } .telefon img { border-radius: 38px 38px 0 0; }
+
+.inn { background: var(--blekk); color: var(--papir); padding: clamp(64px, 9vw, 128px) clamp(20px, 4vw, 56px); } .inn > * { max-width: 1240px; margin-inline: auto; } .inn ol { list-style: none; counter-reset: n; padding: 0; margin-block: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px clamp(24px, 3vw, 48px); }
+.inn li { counter-increment: n; border-top: 2px solid rgb(244 234 217 / .3); padding-top: 16px; font-size: 17px; } .inn li::before { content: counter(n); display: block; font: 700 40px/1.1 -apple-system, system-ui; color: var(--roed); margin-bottom: 8px; } .inn li b { display: block; font-size: 19px; }
+.inn > .knapp { display: block; width: fit-content; margin-inline: 0; } @media (min-width: 1352px) { .inn > .knapp { margin-left: calc((100vw - 1240px) / 2 - 56px); } }
+footer { padding: 32px clamp(20px, 4vw, 56px) 48px; font-size: 14px; } footer p { max-width: 80em; } footer p + p { margin-top: 8px; }
+
+@media (max-width: 860px) {
+  body { font-size: 18px; } .rad { display: block; } .klokke { width: auto; margin-top: 28px; } .tittel small { display: block; margin-top: 12px; } .merke { font-size: 0; } .helt { padding-top: 8px; }
+  .vindu { margin: 24px -20px 0 0; } .sol { width: 700px; } .skive { left: calc(var(--x) * min(100%, 700px)); width: 190px; }
+  .ki .tekst, .rute, .flater { grid-template-columns: 1fr; } .rute { min-height: 0; } .rute > img { aspect-ratio: 4 / 3; } .flater > img { order: -1; } .tomt { padding-top: 0; } .ki { padding-bottom: 56px; background: var(--blekk); } .ki figure { overflow-x: auto; margin-inline: -20px; padding: 0 20px; } .ki figure img { width: 860px; max-width: none; filter: none; } .del .tekst { order: -1; padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .knapp { transition: none; } }

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="nb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Visning</title>
+<link rel="stylesheet" href="vis.css">
+<script type="importmap">{"imports":{"three":"./tre/three.module.js"}}</script>
+<canvas id="bilde" tabindex="0" aria-label="3D-visning"></canvas>
+<div id="topp"><div id="navn"></div><div id="scener" role="group" aria-label="Scenario"></div></div>
+<nav id="steder" aria-label="Steder"></nav>
+<div id="verktoey">
+  <button id="gaa" aria-pressed="false" title="Gå (G)"></button>
+  <button id="solknapp" aria-pressed="false" title="Klokkeslett"></button>
+  <button id="hel" title="Fullskjerm"></button>
+  <button id="om" aria-pressed="false" title="Om kartet"></button>
+</div>
+<div id="sol" hidden><input type="range" min="0" max="24" step="0.25" aria-label="Klokkeslett"><output></output></div>
+<div id="kreditt" hidden></div>
+<div id="hjelp" hidden></div>
+<div id="lasting"><b></b><i><s></s></i><span></span></div>
+<script type="module" src="vis.js"></script>
+</html>

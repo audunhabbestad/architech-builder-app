@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="nb">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Architech Builder</title>
+<link rel="icon" href="../bilder/ikon.png"><link rel="stylesheet" href="inn.css">
+<header id="linje" hidden>
+  <a href="../" class="ikon" title="Architech Builder"><img src="../bilder/ikon.png" alt="Architech Builder" width="28" height="28"></a>
+  <label class="velger"><span class="skjult">Prosjekt</span><select id="prosjekt"></select></label>
+  <span class="luft"></span>
+  <button type="button" id="profil" aria-haspopup="true" aria-expanded="false" aria-controls="meny"></button>
+  <div id="meny" hidden><b></b><small></small><hr><button type="button" id="ut">Logg ut</button></div>
+</header>
+<main>
+  <section id="logginn" hidden>
+    <img src="../bilder/ikon.png" alt="" width="96" height="96">
+    <h1>Architech Builder</h1>
+    <p>Se prosjektene dine her i nettleseren. Mac-appen trengs bare for å tegne og endre.</p>
+    <button type="button" class="knapp viktig" id="google">Logg inn med Google</button>
+    <p id="feil" role="alert"></p>
+  </section>
+  <section id="tomt" hidden><h1></h1><p></p></section>
+  <div id="visning"></div>
+</main>
+<script type="module" src="inn.js"></script>
+</html>
