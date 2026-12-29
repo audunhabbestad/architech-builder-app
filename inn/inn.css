@@ -10,8 +10,9 @@ header { position: relative; display: flex; align-items: center; gap: 8px; heigh
 #profil { flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #2d4fb4; color: #fff; font: inherit; font-weight: 600; line-height: 32px; cursor: pointer; }
 #meny { position: absolute; z-index: 2; top: 44px; right: 12px; min-width: 220px; padding: 12px; border: 1px solid var(--strek); border-radius: 8px; background: var(--bg1); box-shadow: 0 8px 24px rgb(0 0 0 / .2); } #meny b, #meny small { display: block; overflow-wrap: anywhere; } #meny small { color: var(--fg3); } #meny hr { border: 0; border-top: 1px solid var(--strek); margin: 12px -12px 6px; } #meny button { width: 100%; padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } #meny button:hover { background: var(--bg1h); }
 main { flex: 1; min-height: 0; display: grid; } #visning { min-height: 0; } iframe { display: block; width: 100%; height: 100%; border: 0; }
-section { place-self: center; display: grid; justify-items: center; gap: 12px; padding: 24px; text-align: center; max-width: 440px; } h1 { font-size: 24px; line-height: 32px; } section p { color: var(--fg3); } #logginn .knapp { min-width: 220px; padding: 8px 16px; } #logginn p { margin-bottom: 8px; } #feil { color: var(--feil); }
+section { place-self: center; display: grid; justify-items: center; gap: 12px; padding: 24px; text-align: center; max-width: 440px; } h1 { font-size: 24px; line-height: 32px; } section p { color: var(--fg3); } section .knapp { min-width: 220px; padding: 8px 16px; } #logginn p { margin-bottom: 8px; } #feil { color: var(--feil); }
 main:has(section:not([hidden])) #visning { display: none; }
 @media (max-width: 480px) { .app { padding: 5px 10px; } }
 
+.tekst { padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: var(--fg3); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .tekst:hover { color: inherit; }
 .last { color: var(--fg3); text-underline-offset: 3px; } .last:hover { color: inherit; }

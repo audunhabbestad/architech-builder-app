@@ -16,13 +16,16 @@
 <main>
   <section id="logginn" hidden>
     <img src="../bilder/ikon.png" alt="" width="96" height="96">
-    <h1>Architech Builder</h1>
-    <p>Se prosjektene dine her i nettleseren. Mac-appen trengs bare for å tegne og endre.</p>
+    <h1 id="hilsen">Architech Builder</h1>
+    <p id="hva">Se prosjektene dine her i nettleseren. Mac-appen trengs bare for å tegne og endre.</p>
     <button type="button" class="knapp viktig" id="google">Logg inn med Google</button>
     <a class="last" href="https://github.com/audunhabbestad/architech-builder-app/releases/latest/download/Architech-Builder.dmg">Last ned for Mac</a>
     <p id="feil" role="alert"></p>
   </section>
   <section id="tomt" hidden><h1></h1><p></p><a class="knapp viktig" href="https://github.com/audunhabbestad/architech-builder-app/releases/latest/download/Architech-Builder.dmg">Last ned for Mac</a></section>
+  <section id="invitert" hidden><h1></h1><p></p><button type="button" class="knapp viktig" id="blimed">Bli med</button><button type="button" class="tekst" id="ikkenaa">Ikke nå</button></section>
+  <section id="ingen" hidden><h1>Fant ingen invitasjon</h1><p></p><button type="button" class="knapp viktig" id="bytt">Bytt Google-konto</button></section>
+  <section id="med" hidden><img src="../bilder/ikon.png" alt="" width="96" height="96"><h1></h1><p>Last ned appen og logg inn med den samme Google-kontoen.</p><a class="knapp viktig" href="https://github.com/audunhabbestad/architech-builder-app/releases/latest/download/Architech-Builder.dmg">Last ned for Mac</a><button type="button" class="tekst" id="videre">Se prosjektene her</button></section>
   <div id="visning"></div>
 </main>
 <script type="module" src="inn.js"></script>
