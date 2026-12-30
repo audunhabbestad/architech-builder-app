@@ -5,13 +5,14 @@ export function lagBakke(o) {
   const tom = new T.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); tom.needsUpdate = true;
   const u = { gressK: { value: tekstur("Jordgress_C") }, gressN: { value: tekstur("Jordgress_N", false) }, grusK: { value: tekstur("Grus_C") }, grusN: { value: tekstur("Grus_N", false) }, steinK: { value: tekstur("Stein_C") }, steinN: { value: tekstur("Stein_N", false) }, boelger: { value: tekstur("Boelger_N", false) },
     maske: { value: o.maske || tom }, harMaske: { value: o.maske ? 1 : 0 }, fin: { value: o.fin || tom }, grov: { value: o.grov || tom }, finV: { value: o.finV || tom }, grovV: { value: o.grovV || tom }, harKart: { value: o.fin ? 1 : 0 }, hele: { value: o.hele ? 1 : 0 },
-    plass: { value: new T.Vector4(...(o.plass || [0, 0, 0, 0])) }, tid, dypt: { value: new T.Color(.0055, .0150, .0185) } };
-  const mat = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: 1, metalness: 0 }); mat.userData.u = u;
+    plass: { value: new T.Vector4(...(o.plass || [0, 0, 0, 0])) }, tid, dypt: { value: new T.Color(.0055, .0150, .0185) }, fotoA: { value: new T.Vector4() }, fotoB: { value: new T.Vector4() } };
+  const mat = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: 1, metalness: 0 }); mat.userData.u = u; if (o.foto) { const t = new T.DataArrayTexture(new Uint8Array(8), 1, 1, 2); t.needsUpdate = true; u.foto = { value: t }; }
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, u);
     s.vertexShader = VERDEN.v + "uniform float hele; attribute vec4 farge; attribute vec2 stroem; varying vec4 vF; varying vec2 vS;\n" + s.vertexShader.replace("#include <project_vertex>", VERDEN.v2 + "\nvF = hele > 0.5 ? vec4(1.0) : farge; vS = stroem;\n#include <project_vertex>");
     s.fragmentShader = VERDEN.f + NORMALKODE + `
 uniform sampler2D gressK, gressN, grusK, grusN, steinK, steinN, boelger, maske, fin, grov, finV, grovV; uniform float harMaske, harKart, hele, tid; uniform vec4 plass; uniform vec3 dypt; varying vec4 vF; varying vec2 vS;
+${o.foto ? "uniform highp sampler2DArray foto; uniform vec4 fotoA, fotoB;" : ""} // begge bildene i ett, for det er bare plass til 16. A og B: midten i kartet, siden i meter og hvor mye det synes
 vec3 bn; float tort, land0; vec2 M; float vei;
 vec3 boelge(vec2 p, vec2 F, float O) {
   vec2 sum = vec2(0.0); float fart = length(F), f0 = fract(tid * 0.2), f1 = fract(f0 + 0.5), w = abs(1.0 - 2.0 * f0); vec2 dx = dFdx(p), dy = dFdy(p);
@@ -48,9 +49,10 @@ diffuseColor.rgb = bakke;`)
 vec3 tg = texture2D(gressN, pb / 3.0).xyz * 2.0 - 1.0, tr = texture2D(grusN, pb / 1.2).xyz * 2.0 - 1.0, ts = texture2D(steinN, abs(N0.x) > abs(N0.z) ? vec2(vWP.z, -vWP.y) / 2.4 : vec2(vWP.x, -vWP.y) / 2.4).xyz * 2.0 - 1.0; vec3 t = mix(mix(ts, mix(tg, tr, M.y), M.x), mix(vec3(0.0, 0.0, 1.0), tr, 0.1), vei); t = mix(t, vec3(0.0, 0.0, 1.0), smoothstep(40.0, 220.0, D));
 vec3 tu = vec3(1.0, 0.0, 0.0), tv = vec3(0.0, 0.0, 1.0); if (M.x < 0.5) { tv = vec3(0.0, -1.0, 0.0); if (abs(N0.x) > abs(N0.z)) tu = vec3(0.0, 0.0, 1.0); }
 vec3 ln = normalize(N0 * max(t.z, 0.05) + tu * t.x + tv * t.y); normal = tilVisning(normalize(mix(vec3(bn.x, bn.z, bn.y), ln, tort)));`)
-      .replace("#include <lights_fragment_end>", "#include <lights_fragment_end>\n");
+      .replace("#include <dithering_fragment>", !o.foto ? "#include <dithering_fragment>" : `#include <dithering_fragment>
+if (fotoA.w > 0.0) { vec2 a = (K - fotoA.xy) / fotoA.z + 0.5, b = (K - fotoB.xy) / max(fotoB.z, 1.0) + 0.5, i = smoothstep(vec2(0.5), vec2(0.494), abs(a - 0.5)), j = smoothstep(vec2(0.5), vec2(0.485), abs(b - 0.5)); vec3 f = mix(texture(foto, vec3(a, 0.0)).rgb, texture(foto, vec3(b, 1.0)).rgb, j.x * j.y * fotoB.w); gl_FragColor.rgb = mix(gl_FragColor.rgb, f, i.x * i.y * fotoA.w); }`);
   };
-  mat.customProgramCacheKey = () => "bakke"; return mat;
+  mat.customProgramCacheKey = () => "bakke" + !!o.foto; return mat;
 }
 /** Hoeyden og om det er gress, i et rutenett. Det er raskere enn aa lete i trekantene hver gang. */
 export class Hoydekart {

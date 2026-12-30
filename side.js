@@ -10,3 +10,5 @@ function vis(t) {
 function skritt() { naa += (maal - naa) * (rolig ? 1 : .18); if (Math.abs(maal - naa) < .01) naa = maal; vis(naa); gaar = naa === maal ? 0 : requestAnimationFrame(skritt); }
 bryter.addEventListener("input", () => { maal = +bryter.value; gaar ||= requestAnimationFrame(skritt); });
 addEventListener("load", () => { vis(naa); bilder.forEach((b, i) => { if (!b.src) b.src = `bilder/sol${i + 1}.avif`; }); });
+// «Last ned» gir filen til maskinen du sitter paa. Paa en telefon gaar den til siden med alle filene
+{ const os = /Windows/.test(navigator.userAgent) ? "win" : /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2 ? "mac" : ""; if (os) { document.documentElement.classList.add("er-" + os); const adr = document.querySelector("[data-mac]").dataset[os]; for (const k of document.querySelectorAll(".last")) k.href = adr; } }

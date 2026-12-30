@@ -10,7 +10,7 @@ Unreal® Engine, Copyright 1998–2026, Epic Games, Inc. Alle rettigheter forbeh
 ==============================================================================
 IfcOpenShell, med Open CASCADE, CGAL, GMP, MPFR og OpenCOLLADA
 https://ifcopenshell.org
-IfcOpenShell er brukt uendret og ligger som egne filer i appen (Contents/Resources/rot/python), saa de kan byttes ut.
+IfcOpenShell er brukt uendret og ligger som egne filer i appen (mappen python), saa de kan byttes ut.
 IfcOpenShell: LGPL 3.0 eller nyere. Open CASCADE: LGPL 2.1 med unntak. CGAL: LGPL 3.0 eller nyere og GPL 3.0 eller nyere. GMP og MPFR: LGPL 3.0 eller nyere. OpenCOLLADA: MIT.
 Kildekoden finnes paa https://github.com/IfcOpenShell/IfcOpenShell
 ==============================================================================

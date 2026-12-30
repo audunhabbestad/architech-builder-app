@@ -89,6 +89,8 @@ export class Skog extends T.Group {
       const nett = UTGAVER[slag].map(u => { const n = new T.InstancedMesh(u, mat, Math.min(mest, mine.length)); n.customDepthMaterial = dyp; n.castShadow = n.receiveShadow = true; n.frustumCulled = false; n.count = 0; n.setColorAt(0, new T.Color(1, 1, 1)); this.add(n); return n; }); this.lag.push({ mine, nett });
     }
   }
+  /** Hele traer bare saa naer som dette. 0: alle er bilder. */
+  kort(m) { this.naer.value = m; this.sist = null; if (!m) for (const { nett } of this.lag) for (const n of nett) { n.count = 0; n.visible = false; } }
   /** Bytter ut hvilke som er hele. Gir om noe ble endret. */
   rundt(p) {
     if (!this.lag.length || this.sist && Math.hypot(p.x - this.sist.x, p.z - this.sist.z) < 6) return false; this.sist = { x: p.x, z: p.z }; const M = new T.Matrix4(), Q = new T.Quaternion(), O = V(0, 1, 0), U = V(), F = new T.Color(), R = this.naer.value + 7;

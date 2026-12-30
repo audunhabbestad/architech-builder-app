@@ -13,12 +13,14 @@ header nav { display: flex; align-items: center; gap: 22px; } header nav a:first
 .merke { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
 .knapp { display: inline-block; padding: 16px 30px; border-radius: 999px; background: var(--roed); color: var(--blekk); font-weight: 650; text-decoration: none; transition: transform .15s, background .15s; } .knapp:hover { background: #ff6d55; } .knapp:active { transform: scale(.97); }
 .knapp.liten { padding: 9px 18px; font-size: 16px; }
+/* Bare det som gjelder maskinen du sitter paa. Paa en telefon vises begge */
+.er-mac [data-os="win"], .er-win [data-os="mac"] { display: none; } .tittel .knapp { margin-right: 18px; }
 header .knapp, .helt .knapp { background: var(--blekk); color: var(--papir); } header .knapp:hover, .helt .knapp:hover { background: #3f2c49; }
 
 /* Sola: appen til sju klokkeslett. Glidebryteren blander bildene og flytter skiven bak vinduet, som i ikonet */
 .helt { position: relative; overflow: hidden; padding: clamp(12px, 2.4vh, 28px) clamp(20px, 4vw, 56px) 0; background: linear-gradient(var(--papir) calc(100% - 12vw), var(--groenn) 0); }
 .rad, .vindu { position: relative; max-width: 1240px; margin: 0 auto; } .rad { z-index: 2; display: flex; align-items: end; justify-content: space-between; gap: 32px clamp(32px, 6vw, 96px); }
-.tittel { max-width: 720px; } .tittel p { font-size: clamp(19px, 1.7vw, 24px); margin: 14px 0 20px; } .tittel .knapp { margin-right: 18px; } .tittel small { font-size: 15px; } .ki small { display: block; margin-top: 10px; font-size: 15px; }
+.tittel { max-width: 720px; } .tittel p { font-size: clamp(19px, 1.7vw, 24px); margin: 14px 0 20px; } .tittel small { font-size: 15px; } .ki small { display: block; margin-top: 10px; font-size: 15px; }
 .klokke { flex: none; width: min(340px, 30vw); display: grid; gap: 2px; } .klokke output { font-weight: 600; font-variant-numeric: tabular-nums; }
 .vindu { margin-top: clamp(28px, 4vh, 48px); padding-bottom: clamp(40px, 5vw, 80px); } .sol { position: relative; aspect-ratio: 2880 / 1800; filter: drop-shadow(0 16px 36px rgb(36 24 42 / .3)); } .sol img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .sol img[data-t="20.6"] { opacity: 1; }
 .skive { --x: .84; --y: .62; position: absolute; left: calc(var(--x) * 100%); top: 0; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--roed); transform: translate(-50%, calc(var(--y) * -62%)); }
@@ -35,7 +37,11 @@ header .knapp, .helt .knapp { background: var(--blekk); color: var(--papir); } h
 
 .inn { background: var(--blekk); color: var(--papir); padding: clamp(64px, 9vw, 128px) clamp(20px, 4vw, 56px); } .inn > * { max-width: 1240px; margin-inline: auto; } .inn ol { list-style: none; counter-reset: n; padding: 0; margin-block: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 32px clamp(24px, 3vw, 48px); }
 .inn li { counter-increment: n; border-top: 2px solid rgb(244 234 217 / .3); padding-top: 16px; font-size: 17px; } .inn li::before { content: counter(n); display: block; font: 700 40px/1.1 -apple-system, system-ui; color: var(--roed); margin-bottom: 8px; } .inn li b { display: block; font-size: 19px; }
-.inn > .knapp { display: block; width: fit-content; margin-inline: 0; } @media (min-width: 1352px) { .inn > .knapp { margin-left: calc((100vw - 1240px) / 2 - 56px); } }
+.inn h3 { margin-top: clamp(32px, 4vw, 56px); font-size: 28px; line-height: 1.2; } .inn h3 small { font-size: 15px; font-weight: 500; opacity: .75; margin-left: 8px; } .inn h3 + ol { margin-top: 20px; } .inn ol:last-child { margin-bottom: 0; }
+/* /downloads: alle filene */
+.filer { max-width: 1040px; margin: 0 auto; padding: clamp(24px, 5vh, 64px) clamp(20px, 4vw, 56px) clamp(64px, 9vw, 120px); } .filer h1 { font-size: clamp(40px, 5vw, 68px); } .filer > p { margin-top: 12px; } .filer .to { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; margin: 36px 0 64px; }
+.filer .to section { padding: 28px; border-radius: 24px; background: var(--groenn); display: grid; gap: 10px; justify-items: start; align-content: start; } .filer .to section + section { background: var(--blaa); color: var(--papir); } .filer .to p { font-size: 17px; margin-bottom: 8px; } .filer .to .knapp { margin-top: auto; background: var(--blekk); color: var(--papir); } .filer .to section + section .knapp { background: var(--papir); color: var(--blekk); }
+.filer table { width: 100%; border-collapse: collapse; font-size: 16px; } .filer caption { text-align: left; font-weight: 700; font-size: 24px; padding-bottom: 12px; } .filer td { border-top: 1px solid rgb(36 24 42 / .2); padding: 14px 16px 14px 0; vertical-align: top; } .filer td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; padding-right: 0; } .filer td small { display: block; } .filer code { display: block; font: 12px/1.5 ui-monospace, "SF Mono", Consolas, monospace; overflow-wrap: anywhere; opacity: .7; margin-top: 4px; }
 footer { padding: 32px clamp(20px, 4vw, 56px) 48px; font-size: 14px; } footer p { max-width: 80em; } footer p + p { margin-top: 8px; }
 
 @media (max-width: 860px) {
