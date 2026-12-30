@@ -47,7 +47,7 @@ const omgivelse = foerst(async function omgivelse(f) { const [d, m] = await Prom
 const landskap = foerst(async function landskap(u) { const [d, a, b] = await Promise.all([pakke(u.fil), ...u.kart.map(k => bilde(k.farge))]); const g = geo(d.pos, {}, d.tri); g.computeVertexNormals(); const v = i => { const x = d["vann" + i]; for (let k = 0; k < x.length; k++) x[k] *= 255; return lag1(x, u.kart[i].side); }; return { g, fin: a, grov: b, finV: v(0), grovV: v(1), traer: d.traer }; });
 const jord = foerst(async function jord(f) { const d = await pakke(f.fil), n = d.pos.length / 3, g = geo(d.pos, { farge: byte4(d.farge), stroem: d.stroem && f3(d.stroem, 2) }, d.tri); g.computeVertexNormals(); return { d, g, kart: new Hoydekart(d.pos, d.tri, d.farge) }; });
 const foto = foerst(async function foto(f) { const [d, t] = await Promise.all([pakke(f.fil), bilde(f.farge, true)]); const m = new T.MeshStandardMaterial({ map: t, side: T.DoubleSide, roughness: .95 }); m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\nvec3 fc = pow(max(diffuseColor.rgb, 1e-4), vec3(0.75)); diffuseColor.rgb = mix(vec3(dot(fc, vec3(0.3, 0.59, 0.11))), fc, 0.8) * 0.5;"); }; m.customProgramCacheKey = () => "foto"; return { g: geo(d.pos, { normal: f3(d.normal), uv: f3(d.uv, 2) }, d.tri), m }; });
-const NABO = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .72 }); NABO.onBeforeCompile = s => { s.vertexShader = VERDEN.v + "attribute vec4 farge; varying vec4 vF;\n" + s.vertexShader.replace("#include <project_vertex>", VERDEN.v2 + "\nvF = farge;\n#include <project_vertex>"); s.fragmentShader = VERDEN.f + "varying vec4 vF;\n" + s.fragmentShader.replace("#include <map_fragment>", "float nd = 1.0 - smoothstep(15.0, 60.0, length(vViewPosition)); diffuseColor.rgb = vF.rgb * vF.rgb * mix(1.0, smoothstep(0.0, 0.12, fract(vWP.y / 0.17)), 0.35 * nd * step(vF.a, 0.5));"); }; NABO.customProgramCacheKey = () => "nabo";
+const NABO = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .72 }); NABO.onBeforeCompile = s => { s.vertexShader = VERDEN.v + "attribute vec4 farge; varying vec4 vF;\n" + s.vertexShader.replace("#include <project_vertex>", VERDEN.v2 + "\nvF = farge;\n#include <project_vertex>"); s.fragmentShader = VERDEN.f + "varying vec4 vF;\n" + s.fragmentShader.replace("#include <map_fragment>", "float nd = 1.0 - smoothstep(15.0, 60.0, length(vViewPosition)); diffuseColor.rgb = vF.rgb * vF.rgb * mix(1.0, smoothstep(0.0, 0.12, fract(vWP.y / 0.17)), 0.35 * nd * step(vF.a, 0.06));"); }; NABO.customProgramCacheKey = () => "nabo";
 
 /** Gulvene i husene: trekantene som ligger noenlunde flatt, i ruter paa en halv meter. */
 class Gulv {
@@ -103,26 +103,42 @@ function maal(dt) {
 }
 // Tegner saa ofte skjermen vil naar noe beveger seg, og roligere naar man bare ser (vinden i traerne), saa viften faar ro. Uten skikkelig grafikk staar bildet stille til noe er nytt.
 let sistTegnet = 0, sistNytt = 0, foerKamera = "", tegnNaa = true; const nytt = () => { tegnNaa = true; };
+// En maskin uten skikkelig grafikk har høyst to bilder i gang. Ellers står bildene i kø, og alt annet på siden venter bak dem
+const gjerder = [];
+function opptatt() {
+  const g = r.getContext(); if (g.isContextLost()) { gjerder.length = 0; return false; }
+  while (gjerder[0] && g.getSyncParameter(gjerder[0].g, g.SYNC_STATUS) === g.SIGNALED) { const f = gjerder.shift(); g.deleteSync(f.g); if (f.alene) maalt.ms = performance.now() - f.t; } return gjerder.length > 1;
+}
+function gjerde() { const g = r.getContext(); gjerder.push({ g: g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0), t: performance.now(), alene: !gjerder.length }); g.flush(); }
 function tegn(naaTid) {
   requestAnimationFrame(tegn); const dt = min((naaTid - forrige) / 1000, .1), raa = (naaTid - forrige) / 1000; forrige = naaTid; if (!naa) return; stoerrelse(); st.oppdater(dt);
   const p = kamera.position, q = kamera.quaternion, her = [p.x, p.y, p.z, q.x, q.y, q.z, q.w].map(v => v.toFixed(4)).join(); if (her !== foerKamera || tegnNaa) { foerKamera = her; tegnNaa = false; sistNytt = naaTid; }
-  const ro = naaTid - sistNytt, vent = ro === 0 ? 0 : maalt.treg ? max(1500, maalt.ms * 8) : ro > 2500 ? 32 : 0; if (naaTid - sistTegnet < vent) { tider = []; return; } const etter = (naaTid - sistTegnet) / 1000; sistTegnet = naaTid; maalt.tegnet++; if (maales) return maal(min(etter, .1)); tick(min(etter, .1));
+  const full = maalt.treg && opptatt(), ro = naaTid - sistNytt, vent = ro === 0 ? 0 : maalt.treg ? max(1500, maalt.ms * 8) : st.ovenfra && ro > 250 ? 120 : ro > 2500 ? 32 : 0; if (full || naaTid - sistTegnet < vent) { tider = []; return; } const etter = (naaTid - sistTegnet) / 1000; sistTegnet = naaTid; maalt.tegnet++; if (maales) return maal(min(etter, .1)); tick(min(etter, .1)); if (maalt.treg) gjerde();
   if (vent || raa > 5) return; tider.push(raa); const sum = tider.reduce((a, b) => a + b, 0); if (tider.length < 60 && !(sum > 1.2 && tider.length > 3)) return;
-  const s = tider.sort((a, b) => a - b)[tider.length >> 1]; maalt.fps = round(1 / max(s, 1e-3)); tider = []; const oensket = maalt.fps < 32 ? max(skala * (maalt.fps < 16 ? .6 : .82), .4) : maalt.fps > 57 ? min(skala * 1.06, 1) : skala; if (skala <= .41 && maalt.fps < 12 && maalt.nivaa) return nivaa(maalt.nivaa - 1, .6);
+  const s = tider.sort((a, b) => a - b)[tider.length >> 1]; maalt.fps = round(1 / max(s, 1e-3)); tider = []; const oensket = maalt.fps < (st.ovenfra ? 48 : 32) ? max(skala * (maalt.fps < 16 ? .6 : .82), .4) : maalt.fps > 57 ? min(skala * 1.06, 1) : skala; if (skala <= .41 && maalt.fps < 12 && maalt.nivaa) return nivaa(maalt.nivaa - 1, .6);
   if (abs(oensket - skala) > .03 && !st.glid) { skala = oensket; r.setPixelRatio(min(devicePixelRatio, telefon ? 1.5 : 2) * skala); bredde = 0; }
 }
 function tick(dt) {
   tid.value += dt; himmel.material.uniforms.time.value = tid.value; stoerrelse(); const p = kamera.position, g = naa.kart.ved(p.x, p.z), over = g === null ? 30 : max(p.y - g, 0); kamera.near = st.gaar ? .08 : min(max(over * .06, .1), 2); kamera.updateProjectionMatrix(); if (naa.skog.rundt(p)) sistSkygge = null; if (gress) { gress.visible = over < 12; if (gress.visible) gress.rundt(p, naa.kart, (x, z, y) => [naa.gulv, naa.dekke].some(f => { const h = f.ved(x, z, y + .6); return h !== null && h > y - .35; })); }
-  if (skygge()) r.shadowMap.needsUpdate = true; fjernt.position.copy(p); fjernt.quaternion.copy(kamera.quaternion); himmel.position.copy(p); r.clear(); r.render(fjern, fjernt); r.clearDepth(); r.render(naer, kamera);
+  if (skygge()) r.shadowMap.needsUpdate = true; fjernt.position.copy(p); fjernt.quaternion.copy(kamera.quaternion); himmel.position.copy(p); const bilde = () => { r.clear(); r.render(fjern, fjernt); r.clearDepth(); r.render(naer, kamera); }; window.VIS?.tegner ? window.VIS.tegner(bilde) : bilde();
 }
 // --- start, og se etter en ny utgave: hvert halve minutt paa nettet, hvert fjerde sekund paa macen den lages paa ---
 let sistEndret = null;
-async function les(foerste) {
+let lesing = Promise.resolve(); const les = foerste => lesing = lesing.catch(() => {}).then(() => lesNaa(foerste)); // en om gangen, saa det samme ikke bygges to ganger
+async function lesNaa(foerste) {
   const s = await lesInnhold(); if (!s) { if (foerste) feil("Denne lenken er slått av."); else if (sistEndret !== null) { sistEndret = null; feil("Denne lenken er slått av."); } return; } if (s.endret === sistEndret) return; if (s.innhold.format > 1) return location.reload(); const gammel = B, valgt = window.VIS.vil ?? naa?.s.id ?? s.innhold.vis?.scenario ?? s.innhold.scenario; B = s.innhold; if (foerste) { $("#lasting b").textContent = B.navn; }
   const v = iApp ? {} : B.vis || {}; if (!egenTid) klokke = v.klokke ?? B.tid.klokke; const id = B.scener.some(x => x.id === valgt) ? valgt : B.scener[0].id; try { await velgScene(id); } catch (e) { B = gammel ?? B; throw e; } sistEndret = s.endret; knapper(id); visTid();
   if (foerste) { const sted = B.steder.find(s => s.navn === v.sted); if (sted) tilSted(sted, true); else st.til({ ...(v.sted?.punkt ? v.sted : oversikt()), straks: true }); naa.skog.rundt(kamera.position); requestAnimationFrame(tegn); setTimeout(() => $("#lasting").classList.add("ferdig"), 250); }
   const filer = new Set(Object.keys(B.filer)); glem(filer);
 }
-window.VIS = { vil: null, LYS, settSol, T, get klokke() { return klokke; }, scene: id => velgScene(id).then(() => knapper(naa.s.id)), tilNavn: n => { const s = B.steder.find(s => s.navn === n); s ? tilSted(s) : st.til(oversikt()); }, st, r, maalt, nytt, kamera, naer, fjern, tick: dt => { st.oppdater(dt); tick(dt); }, sett: k => { klokke = k; egenTid = true; visTid(); settSol(); }, get B() { return B; }, get naa() { return naa; }, les, sol, taake };
+/** Et bilde sett fra et annet sted (jpg). Den som ser paa, merker det ikke. Punktene er [x, y, z] med y opp. */
+function knips(fra, mot, B = 1280, H = 720, vidde = 50) {
+  const K = [kamera, fjernt], f = { p: kamera.position.clone(), q: kamera.quaternion.clone(), linse: K.map(k => [k.aspect, k.fov]), punkter: r.getPixelRatio(), gaar: st.gaar, avst: st.avst, maal: st.maal.clone(), glid: st.glid };
+  const linse = (k, a, v) => { k.aspect = a; k.fov = v; k.updateProjectionMatrix(); }; r.setPixelRatio(1); r.setSize(B, H, false); K.forEach(k => linse(k, B / H, vidde)); kamera.position.set(...fra); kamera.up.set(0, 1, 0); kamera.lookAt(...mot); kamera.updateMatrixWorld(); st.gaar = false; st.glid = null; st.maal.set(...mot); st.avst = kamera.position.distanceTo(st.maal);
+  let ut; try { sistSkygge = null; tick(0); ut = new Promise(l => r.domElement.toBlob(l, "image/jpeg", .86)); }
+  finally { st.gaar = f.gaar; st.glid = f.glid; st.avst = f.avst; st.maal.copy(f.maal); kamera.position.copy(f.p); kamera.quaternion.copy(f.q); K.forEach((k, i) => linse(k, ...f.linse[i])); r.setPixelRatio(f.punkter); r.setSize(bredde || 1, hoeyde || 1, false); sistSkygge = null; if (bredde) tick(0); }
+  return ut;
+}
+window.VIS = { vil: null, knips, LYS, settSol, T, get klokke() { return klokke; }, scene: id => velgScene(id).then(() => knapper(naa.s.id)), tilNavn: n => { const s = B.steder.find(s => s.navn === n); s ? tilSted(s) : st.til(oversikt()); }, st, r, maalt, nytt, kamera, naer, fjern, tick: dt => { st.oppdater(dt); tick(dt); }, sett: k => { klokke = k; egenTid = true; visTid(); settSol(); }, get B() { return B; }, get naa() { return naa; }, les, sol, taake };
 les(true).catch(e => { console.error(e); feil("Fikk ikke hentet modellen. Last siden på nytt."); }); setInterval(() => { if (!document.hidden && sistEndret !== null) les(false).catch(e => console.warn(e)); }, ute ? 30000 : 4000); document.addEventListener("visibilitychange", () => { if (!document.hidden && sistEndret !== null) les(false).catch(() => {}); });
 if (iApp) import("/lett3d.js").then(m => m.start(window.VIS)); // peking og skriving, bare i appen
