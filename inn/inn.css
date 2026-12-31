@@ -15,4 +15,5 @@ main:has(section:not([hidden])) #visning { display: none; }
 @media (max-width: 480px) { .app { padding: 5px 10px; } }
 
 .tekst { padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: var(--fg3); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; } .tekst:hover { color: inherit; }
+img.logo { outline: 1px solid rgb(128 128 128 / .25); outline-offset: -1px; } .logo { width: 144px; height: 144px; border-radius: 34px; display: grid; place-items: center; background: var(--bg1); font-size: 60px; font-weight: 600; box-shadow: 0 0 2px rgb(0 0 0 / .2), 0 12px 32px rgb(0 0 0 / .2); } #invitert { max-width: 720px; } #invitert h1 { margin: 16px 0 20px; font-size: clamp(30px, 8vw, 44px); line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; } #invitert .viktig { padding: 11px 16px; border-radius: 10px; font-size: 16px; }
 .last { color: var(--fg3); text-underline-offset: 3px; } .last:hover { color: inherit; }

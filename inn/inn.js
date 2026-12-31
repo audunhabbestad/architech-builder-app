@@ -38,7 +38,8 @@ async function start() {
   const [v] = nei ? [] : await les("rpc/mine_invitasjoner", {});
   if (!v && invitert() && !(await les("organisasjoner?select=id")).length) { $("#ingen p").textContent = `${oekt.epost} er ikke invitert. Invitasjonen kan være sendt til en annen adresse, eller være for gammel.`; return vis("#ingen"); }
   if (!v) { lager.removeItem("invitert"); return prosjektene(); }
-  $("#invitert h1").textContent = `Bli med i ${v.navn}?`; $("#invitert p").textContent = `${v.fra || "Noen"} har invitert deg. Du får ${v.rolle === "leser" ? "se" : "se og endre"} prosjektene.`; vis("#invitert");
+  const [orger, [logo]] = await Promise.all([les("organisasjoner?select=id"), v.logo ? les(`logoer?organisasjon=eq.${v.organisasjon}&select=bilde`) : []]), [bilde, bokstav] = [$("#invitert img"), $("#invitert span")];
+  if (logo) bilde.src = "data:image/png;base64," + logo.bilde; bilde.hidden = !logo; bokstav.hidden = !!logo; bokstav.textContent = v.navn[0].toUpperCase(); $("#invitert h1").textContent = v.navn; $("#ikkenaa").hidden = !orger.length; vis("#invitert");
   $("#blimed").onclick = () => proev(async () => { $("#blimed").disabled = true; try { await les("rpc/ta_imot", { p_id: v.id }); } finally { $("#blimed").disabled = false; } lager.removeItem("invitert"); $("#med h1").textContent = `Du er med i ${v.navn}`; vis("#med"); });
   $("#ikkenaa").onclick = () => { nei = true; lager.removeItem("invitert"); proev(start); };
 }
@@ -48,7 +49,7 @@ async function prosjektene() {
   $("#profil").textContent = (oekt.navn[0] ?? "?").toUpperCase(); $("#profil").setAttribute("aria-label", oekt.navn); $("#meny b").textContent = oekt.navn; $("#meny small").textContent = [oekt.epost !== oekt.navn && oekt.epost, ...orger.map(o => o.navn)].filter(Boolean).join(" · ");
   $("#linje").hidden = false; const v = $("#prosjekt"), valg = l => l.map(p => new Option(p.navn, p.id)); v.hidden = !prosjekter.length;
   v.replaceChildren(...orger.length > 1 ? orger.map(o => { const g = document.createElement("optgroup"); g.label = o.navn; g.append(...valg(prosjekter.filter(p => p.organisasjon === o.id))); return g; }).filter(g => g.children.length) : valg(prosjekter));
-  if (!orger.length) return tom("Du er ikke med i noe ennå", "Be den som eier prosjektet om en invitasjon."); if (!prosjekter.length) return tom("Ingen prosjekter ennå", "Del et prosjekt fra appen, så kommer det hit.");
+  if (!orger.length) return tom("Du er ikke med i noe ennå", "Lag en organisasjon i appen, eller be om en invitasjon."); if (!prosjekter.length) return tom("Ingen prosjekter ennå", "Del et prosjekt fra appen, så kommer det hit.");
   const til = lager.getItem("til"); lager.removeItem("til"); aapne((location.hash || til || "").slice(1) || (prosjekter.find(p => p.kode) ?? prosjekter[0]).id);
 }
 
