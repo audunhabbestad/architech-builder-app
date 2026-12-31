@@ -14,7 +14,7 @@ header nav { display: flex; align-items: center; gap: 22px; } header nav a:first
 .knapp { display: inline-block; padding: 16px 30px; border-radius: 999px; background: var(--roed); color: var(--blekk); font-weight: 650; text-decoration: none; transition: transform .15s, background .15s; } .knapp:hover { background: #ff6d55; } .knapp:active { transform: scale(.97); }
 .knapp.liten { padding: 9px 18px; font-size: 16px; }
 /* Bare det som gjelder maskinen du sitter paa. Paa en telefon vises begge */
-.er-mac [data-os="win"], .er-win [data-os="mac"] { display: none; } .tittel .knapp { margin-right: 18px; }
+.er-mac [data-os="win"], .er-win [data-os="mac"] { display: none; } .tittel .knapp { margin-right: 18px; } .tittel small { display: inline-block; max-width: 250px; vertical-align: middle; } @media (max-width: 700px) { .tittel small { max-width: none; } }
 header .knapp, .helt .knapp { background: var(--blekk); color: var(--papir); } header .knapp:hover, .helt .knapp:hover { background: #3f2c49; }
 
 /* Sola: appen til sju klokkeslett. Glidebryteren blander bildene og flytter skiven bak vinduet, som i ikonet */
